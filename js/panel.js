@@ -17,6 +17,22 @@ function setStatus(message) {
   }
 }
 
+function showError(message) {
+  Swal.fire({
+    icon: "error",
+    title: "Error",
+    text: message,
+  });
+}
+
+function showSuccess(message) {
+  Swal.fire({
+    icon: "success",
+    title: "¡Listo!",
+    text: message,
+  });
+}
+
 function renderMembers(members) {
   if (!listEl) return;
   listEl.innerHTML = "";
@@ -30,7 +46,7 @@ function renderMembers(members) {
 
   for (const member of members) {
     const item = document.createElement("div");
-    item.className = "member-row";
+    item.className = "member-row animate__animated animate__fadeIn";
 
     const info = document.createElement("span");
     info.textContent = `${member.name} - Doc: ${member.document} - Plan: ${member.plan}`;
@@ -39,12 +55,24 @@ function renderMembers(members) {
     deleteBtn.type = "button";
     deleteBtn.textContent = "Eliminar";
     deleteBtn.addEventListener("click", async () => {
+      const confirmation = await Swal.fire({
+        icon: "warning",
+        title: "Confirmar eliminación",
+        text: `¿Seguro que deseas eliminar a ${member.name}?`,
+        showCancelButton: true,
+        confirmButtonText: "Sí, eliminar",
+        cancelButtonText: "Cancelar",
+      });
+
+      if (!confirmation.isConfirmed) return;
+
       deleteBtn.disabled = true;
       try {
         await deleteMember(member.id);
         await loadMembers();
+        showSuccess(`Socio ${member.name} eliminado correctamente.`);
       } catch {
-        setStatus("No pudimos conectar con el servidor");
+        showError("No pudimos conectar con el servidor");
         deleteBtn.disabled = false;
       }
     });
@@ -63,6 +91,7 @@ async function loadMembers() {
     renderMembers(members);
   } catch {
     setStatus("No pudimos conectar con el servidor");
+    showError("No pudimos conectar con el servidor");
   }
 }
 
@@ -78,26 +107,28 @@ formEl?.addEventListener("submit", async (event) => {
     plan: String(formData.get("plan") || "").trim(),
   };
 
+  const validation = validateMember(newMember);
+  if (!validation.ok) {
+    showError(validation.mensaje);
+    return;
+  }
+
   submitBtn.disabled = true;
   try {
     const existing = await findMemberByDocument(newMember.document);
     if (existing.length > 0) {
-      setStatus("Ya existe un socio registrado con ese documento.");
+      showError("Ya existe un socio registrado con ese documento.");
       return;
     }
+
     await createMember(newMember);
     formEl.reset();
     await loadMembers();
+    showSuccess("Socio inscrito con éxito.");
   } catch {
-    setStatus("No pudimos conectar con el servidor");
+    showError("No pudimos conectar con el servidor");
   } finally {
     submitBtn.disabled = false;
-  }
-
-  const validation = validateMember(newMember);
-  if (!validation.ok) {
-    setStatus(validation.mensaje);
-    return;
   }
 });
 
