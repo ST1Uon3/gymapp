@@ -1,3 +1,4 @@
+import { redirectIfLogged } from "./auth.js";
 import { findAdminByCredentials } from "./api.js";
 
 const SESSION_KEY = "gym_session";
@@ -51,3 +52,5 @@ loginForm?.addEventListener("submit", async (event) => {
         submitBtn.disabled = false;
     }
 });
+
+redirectIfLogged();
