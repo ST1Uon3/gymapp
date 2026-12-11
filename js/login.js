@@ -1,8 +1,7 @@
-import { redirectIfLogged } from "./auth.js";
+import { redirectIfLogged, SESSION_KEY } from "./auth.js";
 import { findAdminByCredentials } from "./api.js";
 
-const SESSION_KEY = "gym_session";
-const loginForm = document.querySelector("#login-form");
+const loginForm = document.querySelector("#loginForm");
 const submitBtn = loginForm?.querySelector('button[type="submit"]');
 
 loginForm?.addEventListener("submit", async (event) => {
@@ -10,7 +9,7 @@ loginForm?.addEventListener("submit", async (event) => {
     if (!submitBtn) return;
 
     const formData = new FormData(loginForm);
-    const user = String(formData.get("user") || "").trim();
+    const user = String(formData.get("username") || "").trim();
     const password = String(formData.get("password") || "");
 
     if (!user || !password) {
