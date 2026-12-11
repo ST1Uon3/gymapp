@@ -1,4 +1,4 @@
-import { API_URL } from "./config.js";
+import { API_URL, ADMINS_URL } from "./config.js";
 
 export async function getMembers() {
   const res = await fetch(API_URL);
@@ -30,16 +30,14 @@ export async function deleteMember(id) {
   return res.json();
 }
 
+// json-server convierte "1001001" en número al leer la URL y lo compara con ===,
+// por lo que ?document=1001001 nunca coincide con el texto "1001001".
+// Por eso se traen los socios y se compara el documento como texto.
 export async function findMemberByDocument(document) {
-  const res = await fetch(`${API_URL}?document=${encodeURIComponent(document)}`);
-  if (!res.ok) {
-    throw new Error(`Error al consultar documento (HTTP ${res.status})`);
-  }
-  return res.json();
+  const members = await getMembers();
+  const wanted = String(document).trim();
+  return members.filter((member) => String(member.document).trim() === wanted);
 }
-
-
-import { API_URL, ADMINS_URL } from "./config.js";
 
 export async function findAdminByCredentials(user, password) {
   const query = `user=${encodeURIComponent(user)}&password=${encodeURIComponent(password)}`;
