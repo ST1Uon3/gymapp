@@ -7,14 +7,14 @@ import {
 import { requireAuth, logout } from "./auth.js";
 import { validateMember } from "./validators.js";
 
-
-const statusEl = document.querySelector("#status-message");
-const listEl = document.querySelector("#members-list");
-const formEl = document.querySelector("#member-form");
-const submitBtn = formEl?.querySelector('button[type="submit"]');
 const session = requireAuth();
-const greetingEl = document.querySelector("#admin-greeting");
-const logoutBtn = document.querySelector("#logout-btn");
+
+const tableBody = document.querySelector("#membersTableBody");
+const countEl = document.querySelector("#membersCount");
+const formEl = document.querySelector("#memberForm");
+const submitBtn = formEl?.querySelector('button[type="submit"]');
+const greetingEl = document.querySelector("#adminGreeting");
+const logoutBtn = document.querySelector("#logoutBtn");
 
 if (session && greetingEl) {
   greetingEl.textContent = `Hola, ${session.user}`;
@@ -35,54 +35,67 @@ logoutBtn?.addEventListener("click", async () => {
   }
 });
 
-// Solo cargar socios si existe sesión válida
-if (session) {
-  loadMembers();
-}
-
-function setStatus(message) {
-  if (statusEl) {
-    statusEl.textContent = message;
-  }
-}
-
 function showError(message) {
-  Swal.fire({
-    icon: "error",
-    title: "Error",
-    text: message,
-  });
+  Swal.fire({ icon: "error", title: "Error", text: message });
 }
 
 function showSuccess(message) {
-  Swal.fire({
-    icon: "success",
-    title: "¡Listo!",
-    text: message,
-  });
+  Swal.fire({ icon: "success", title: "¡Listo!", text: message });
+}
+
+function setCount(total) {
+  if (countEl) {
+    countEl.textContent = `${total} ${total === 1 ? "socio" : "socios"}`;
+  }
+}
+
+// Muestra un mensaje de estado dentro de la tabla (cargando, vacío o error)
+function renderMessageRow(message) {
+  if (!tableBody) return;
+  tableBody.innerHTML = "";
+
+  const row = document.createElement("tr");
+  const cell = document.createElement("td");
+  cell.colSpan = 5;
+  cell.className = "py-6 px-3 text-center text-slate-500";
+  cell.textContent = message;
+  row.appendChild(cell);
+  tableBody.appendChild(row);
+}
+
+// "1995-03-10" -> "10/03/1995" (sin pasar por Date para evitar desfases de zona horaria)
+function formatBirthDate(isoDate) {
+  const [year, month, day] = String(isoDate || "").split("-");
+  return year && month && day ? `${day}/${month}/${year}` : "—";
+}
+
+function createCell(text, className = "") {
+  const cell = document.createElement("td");
+  cell.className = `py-3 px-3 ${className}`.trim();
+  cell.textContent = text;
+  return cell;
 }
 
 function renderMembers(members) {
-  if (!listEl) return;
-  listEl.innerHTML = "";
+  setCount(members.length);
 
   if (members.length === 0) {
-    setStatus("No hay socios registrados");
+    renderMessageRow("No hay socios registrados");
     return;
   }
 
-  setStatus("");
+  tableBody.innerHTML = "";
 
   for (const member of members) {
-    const item = document.createElement("div");
-    item.className = "member-row animate__animated animate__fadeIn";
-
-    const info = document.createElement("span");
-    info.textContent = `${member.name} - Doc: ${member.document} - Plan: ${member.plan}`;
+    const row = document.createElement("tr");
+    row.className = "animate__animated animate__fadeIn";
 
     const deleteBtn = document.createElement("button");
     deleteBtn.type = "button";
     deleteBtn.textContent = "Eliminar";
+    deleteBtn.className =
+      "rounded-lg border border-slate-700 px-3 py-1.5 text-xs font-medium hover:bg-rose-500/20 hover:border-rose-500/50 hover:text-rose-200 transition cursor-pointer disabled:opacity-50";
+
     deleteBtn.addEventListener("click", async () => {
       const confirmation = await Swal.fire({
         icon: "warning",
@@ -106,20 +119,30 @@ function renderMembers(members) {
       }
     });
 
-    item.append(info, deleteBtn);
-    listEl.appendChild(item);
+    const actionsCell = document.createElement("td");
+    actionsCell.className = "py-3 px-3 text-right";
+    actionsCell.appendChild(deleteBtn);
+
+    row.append(
+      createCell(member.name),
+      createCell(member.document, "text-slate-400"),
+      createCell(formatBirthDate(member.birthDate), "text-slate-400"),
+      createCell(member.plan),
+      actionsCell
+    );
+    tableBody.appendChild(row);
   }
 }
 
 async function loadMembers() {
-  setStatus("Cargando socios…");
-  if (listEl) listEl.innerHTML = "";
+  renderMessageRow("Cargando socios…");
 
   try {
     const members = await getMembers();
     renderMembers(members);
   } catch {
-    setStatus("No pudimos conectar con el servidor");
+    setCount(0);
+    renderMessageRow("No pudimos conectar con el servidor");
     showError("No pudimos conectar con el servidor");
   }
 }
@@ -161,4 +184,7 @@ formEl?.addEventListener("submit", async (event) => {
   }
 });
 
-loadMembers();
+// Solo cargar socios si existe sesión válida (una única vez)
+if (session) {
+  loadMembers();
+}
