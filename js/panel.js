@@ -4,12 +4,41 @@ import {
   deleteMember,
   findMemberByDocument,
 } from "./api.js";
+import { requireAuth, logout } from "./auth.js";
 import { validateMember } from "./validators.js";
+
 
 const statusEl = document.querySelector("#status-message");
 const listEl = document.querySelector("#members-list");
 const formEl = document.querySelector("#member-form");
 const submitBtn = formEl?.querySelector('button[type="submit"]');
+const session = requireAuth();
+const greetingEl = document.querySelector("#admin-greeting");
+const logoutBtn = document.querySelector("#logout-btn");
+
+if (session && greetingEl) {
+  greetingEl.textContent = `Hola, ${session.user}`;
+}
+
+logoutBtn?.addEventListener("click", async () => {
+  const confirmation = await Swal.fire({
+    icon: "question",
+    title: "Cerrar sesión",
+    text: "¿Seguro que deseas cerrar tu sesión?",
+    showCancelButton: true,
+    confirmButtonText: "Sí, cerrar sesión",
+    cancelButtonText: "Cancelar",
+  });
+
+  if (confirmation.isConfirmed) {
+    logout();
+  }
+});
+
+// Solo cargar socios si existe sesión válida
+if (session) {
+  loadMembers();
+}
 
 function setStatus(message) {
   if (statusEl) {
