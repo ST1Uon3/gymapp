@@ -1,4 +1,5 @@
 import { getMembers, createMember, deleteMember } from "./api.js";
+import { validateMember } from "./validators.js";
 
 const statusEl = document.querySelector("#status-message");
 const listEl = document.querySelector("#members-list");
@@ -81,6 +82,12 @@ formEl?.addEventListener("submit", async (event) => {
     setStatus("No pudimos conectar con el servidor");
   } finally {
     submitBtn.disabled = false;
+  }
+
+  const validation = validateMember(newMember);
+  if (!validation.ok) {
+    setStatus(validation.mensaje);
+    return;
   }
 });
 
