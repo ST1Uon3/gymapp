@@ -37,3 +37,16 @@ export async function findMemberByDocument(document) {
   }
   return res.json();
 }
+
+
+import { API_URL, ADMINS_URL } from "./config.js";
+
+export async function findAdminByCredentials(user, password) {
+  const query = `user=${encodeURIComponent(user)}&password=${encodeURIComponent(password)}`;
+  const res = await fetch(`${ADMINS_URL}?${query}`);
+  if (!res.ok) {
+    throw new Error(`Error al validar credenciales (HTTP ${res.status})`);
+  }
+  const admins = await res.json();
+  return admins[0] || null;
+}
