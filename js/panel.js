@@ -1,4 +1,9 @@
-import { getMembers, createMember, deleteMember } from "./api.js";
+import {
+  getMembers,
+  createMember,
+  deleteMember,
+  findMemberByDocument,
+} from "./api.js";
 import { validateMember } from "./validators.js";
 
 const statusEl = document.querySelector("#status-message");
@@ -75,6 +80,11 @@ formEl?.addEventListener("submit", async (event) => {
 
   submitBtn.disabled = true;
   try {
+    const existing = await findMemberByDocument(newMember.document);
+    if (existing.length > 0) {
+      setStatus("Ya existe un socio registrado con ese documento.");
+      return;
+    }
     await createMember(newMember);
     formEl.reset();
     await loadMembers();

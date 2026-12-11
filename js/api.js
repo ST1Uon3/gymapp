@@ -29,3 +29,11 @@ export async function deleteMember(id) {
   }
   return res.json();
 }
+
+export async function findMemberByDocument(document) {
+  const res = await fetch(`${API_URL}?document=${encodeURIComponent(document)}`);
+  if (!res.ok) {
+    throw new Error(`Error al consultar documento (HTTP ${res.status})`);
+  }
+  return res.json();
+}
