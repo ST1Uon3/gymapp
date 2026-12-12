@@ -1,4 +1,4 @@
-const SESSION_KEY = "gym_session";
+export const SESSION_KEY = "gym_session";
 const MAX_SESSION_MS = 30 * 60 * 1000;
 const LOGIN_PAGE = "./login.html";
 const PANEL_PAGE = "./panel.html";

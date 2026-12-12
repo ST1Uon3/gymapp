@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GymApp · Gestión de socios</title>
+  <meta name="description" content="GymApp: panel de administración para inscribir, consultar y eliminar socios de un gimnasio.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: { extend: { fontFamily: { sans: ['"Bricolage Grotesque"', 'ui-sans-serif', 'system-ui', 'sans-serif'] } } }
+    }
+  </script>
+</head>
+<body class="bg-slate-950 text-slate-100 font-sans antialiased">
+
+  <!-- Navegación -->
+  <header class="sticky top-0 z-10 border-b border-slate-800 bg-slate-950/85 backdrop-blur">
+    <nav class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between" aria-label="Principal">
+      <a href="index.html" class="text-lg font-bold tracking-tight focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-400 rounded">GymApp</a>
+      <div class="flex items-center gap-6 text-sm">
+        <a href="#rutas" class="hidden sm:inline text-slate-400 hover:text-slate-100 transition">Rutas</a>
+        <a href="#reglas" class="hidden sm:inline text-slate-400 hover:text-slate-100 transition">Reglas</a>
+        <a href="#probar" class="hidden sm:inline text-slate-400 hover:text-slate-100 transition">Probar</a>
+        <a href="pages/login.html" class="rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-semibold px-4 py-2 transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-300">Iniciar sesión</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="max-w-6xl mx-auto px-4 pt-14 pb-20 grid lg:grid-cols-2 gap-12 items-center">
+      <div>
+        <h1 class="text-4xl sm:text-5xl font-bold tracking-tight leading-[1.08]">Los socios de tu gimnasio, inscritos y al día desde un solo panel.</h1>
+        <p class="mt-5 text-lg text-slate-400 max-w-prose">
+          GymApp le da al administrador un acceso protegido para inscribir socios con validaciones reales, consultar la lista y eliminar registros, todo conectado a una API local con json-server.
+        </p>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a href="pages/login.html" class="rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-semibold px-5 py-3 transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-300">Iniciar sesión</a>
+          <a href="pages/panel.html" class="rounded-lg border border-slate-700 hover:border-slate-500 hover:bg-slate-900 font-medium px-5 py-3 transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-400">Ir al panel de socios</a>
+        </div>
+      </div>
+
+      <!-- Vista previa del panel con los datos de ejemplo de db.json -->
+      <figure class="rounded-2xl border border-slate-800 bg-slate-900 p-5 shadow-2xl shadow-black/40" aria-label="Vista previa de la lista de socios">
+        <div class="flex items-center justify-between mb-4">
+          <p class="font-semibold">Lista de socios</p>
+          <span class="text-xs font-medium px-2.5 py-1 rounded-full bg-slate-800 text-slate-300">3 socios</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-sm">
+            <thead>
+              <tr class="border-b border-slate-800 text-slate-400">
+                <th scope="col" class="py-2 pr-3 font-medium">Nombre</th>
+                <th scope="col" class="py-2 pr-3 font-medium">Documento</th>
+                <th scope="col" class="py-2 font-medium">Plan</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-800/70">
+              <tr><td class="py-3 pr-3">Ana Ruiz</td><td class="py-3 pr-3 text-slate-400">1001001</td><td class="py-3"><span class="rounded-full bg-sky-500/15 text-sky-300 px-2.5 py-0.5 text-xs">Mensual</span></td></tr>
+              <tr><td class="py-3 pr-3">Carlos Pérez</td><td class="py-3 pr-3 text-slate-400">1002002</td><td class="py-3"><span class="rounded-full bg-emerald-500/15 text-emerald-300 px-2.5 py-0.5 text-xs">Anual</span></td></tr>
+              <tr><td class="py-3 pr-3">Luisa Mora</td><td class="py-3 pr-3 text-slate-400">1003003</td><td class="py-3"><span class="rounded-full bg-amber-500/15 text-amber-300 px-2.5 py-0.5 text-xs">Trimestral</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <figcaption class="mt-4 text-xs text-slate-500">Datos de ejemplo tomados de db.json.</figcaption>
+      </figure>
+    </section>
+
+    <!-- Rutas -->
+    <section id="rutas" class="border-t border-slate-800">
+      <div class="max-w-6xl mx-auto px-4 py-16">
+        <h2 class="text-2xl font-bold tracking-tight">Rutas del proyecto</h2>
+        <p class="mt-2 text-slate-400 max-w-prose">Cada página enlaza de vuelta a esta portada, así que puedes recorrer todo el sitio sin escribir direcciones.</p>
+
+        <div class="mt-8 grid md:grid-cols-2 gap-5">
+          <a href="pages/login.html" class="group block rounded-2xl border border-slate-800 bg-slate-900 p-6 hover:border-emerald-400/60 transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-400">
+            <h3 class="text-lg font-semibold group-hover:text-emerald-400 transition">Iniciar sesión</h3>
+            <p class="mt-1 text-sm text-slate-400">Acceso del administrador. Valida usuario y contraseña contra la API y abre una sesión de 30 minutos.</p>
+            <code class="mt-4 inline-block text-xs text-emerald-300 bg-slate-950 border border-slate-800 rounded px-2 py-1">pages/login.html</code>
+          </a>
+          <a href="pages/panel.html" class="group block rounded-2xl border border-slate-800 bg-slate-900 p-6 hover:border-emerald-400/60 transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-400">
+            <h3 class="text-lg font-semibold group-hover:text-emerald-400 transition">Panel de socios</h3>
+            <p class="mt-1 text-sm text-slate-400">Formulario de inscripción y lista de socios. Si no hay sesión activa, envía al inicio de sesión.</p>
+            <code class="mt-4 inline-block text-xs text-emerald-300 bg-slate-950 border border-slate-800 rounded px-2 py-1">pages/panel.html</code>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Reglas -->
+    <section id="reglas" class="border-t border-slate-800">
+      <div class="max-w-6xl mx-auto px-4 py-16 grid lg:grid-cols-3 gap-10">
+        <div>
+          <h2 class="text-2xl font-bold tracking-tight">Reglas que aplica el sistema</h2>
+          <p class="mt-2 text-slate-400">Las validaciones se ejecutan en el navegador antes de guardar un socio.</p>
+        </div>
+        <dl class="lg:col-span-2 divide-y divide-slate-800 border-y border-slate-800">
+          <div class="py-4 sm:grid sm:grid-cols-3 gap-4">
+            <dt class="font-semibold">Mayoría de edad</dt>
+            <dd class="mt-1 sm:mt-0 sm:col-span-2 text-slate-400">Los menores de 18 años no pueden inscribirse solos; deben ir a recepción con un acudiente.</dd>
+          </div>
+          <div class="py-4 sm:grid sm:grid-cols-3 gap-4">
+            <dt class="font-semibold">Documento único</dt>
+            <dd class="mt-1 sm:mt-0 sm:col-span-2 text-slate-400">Solo números, entre 6 y 10 dígitos, y no puede repetirse entre socios.</dd>
+          </div>
+          <div class="py-4 sm:grid sm:grid-cols-3 gap-4">
+            <dt class="font-semibold">Sesión de 30 minutos</dt>
+            <dd class="mt-1 sm:mt-0 sm:col-span-2 text-slate-400">Pasado ese tiempo, el panel pide iniciar sesión de nuevo.</dd>
+          </div>
+          <div class="py-4 sm:grid sm:grid-cols-3 gap-4">
+            <dt class="font-semibold">Tres planes</dt>
+            <dd class="mt-1 sm:mt-0 sm:col-span-2 text-slate-400">Mensual, Trimestral o Anual.</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="border-t border-slate-800">
+    <div class="max-w-6xl mx-auto px-4 py-8 flex flex-wrap items-center justify-between gap-3 text-sm text-slate-500">
+      <p>© 2026 GymApp · v1.0.0</p>
+      <a href="https://github.com/ST1Uon3/gymapp" class="hover:text-emerald-400 transition" rel="noopener">GitHub</a>
+    </div>
+  </footer>
+
+</body>
+</html>
