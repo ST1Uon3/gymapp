@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GymApp · Panel de socios</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="min-h-screen bg-slate-950 text-slate-100">
+  <!-- Encabezado -->
+  <header class="border-b border-slate-800 bg-slate-900/80 backdrop-blur">
+    <div class="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between gap-4">
+      <div>
+        <span class="text-xs font-semibold uppercase tracking-wider text-emerald-400">GymApp · v1.0.0</span>
+        <h1 class="text-xl font-bold">Panel de control de socios</h1>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <span id="adminGreeting" class="hidden sm:inline text-sm text-slate-400 mr-2"></span>
+        <a href="../index.html" class="rounded-lg px-4 py-2 text-sm font-medium text-slate-400 hover:text-slate-100 transition">Inicio</a>
+      <button
+        type="button"
+        id="logoutBtn"
+        class="rounded-lg border border-slate-700 bg-slate-800 hover:bg-rose-500/20 hover:border-rose-500/50 hover:text-rose-200 px-4 py-2 text-sm font-medium transition cursor-pointer"
+      >
+        Cerrar sesión
+      </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Contenido principal -->
+  <main class="max-w-6xl mx-auto px-4 py-8 grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
+    <!-- Formulario de inscripción -->
+    <section aria-labelledby="formTitle" class="lg:col-span-1 bg-slate-900 border border-slate-800 rounded-2xl p-6">
+      <h2 id="formTitle" class="text-lg font-semibold mb-1">Inscribir socio</h2>
+      <p class="text-xs text-slate-400 mb-4">
+        Los menores de edad no pueden inscribirse solos; deben asistir a recepción con un acudiente.
+      </p>
+
+      <form id="memberForm" class="space-y-4">
+        <div>
+          <label for="memberName" class="block text-sm font-medium text-slate-300 mb-1">Nombre completo</label>
+          <input
+            type="text"
+            id="memberName"
+            name="name"
+            autocomplete="name"
+            placeholder="Ej. Ana Ruiz"
+            required
+            class="w-full rounded-lg bg-slate-950 border border-slate-700 px-3 py-2 text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:border-emerald-400"
+          >
+        </div>
+
+        <div>
+          <label for="memberDocument" class="block text-sm font-medium text-slate-300 mb-1">Documento</label>
+          <input
+            type="text"
+            id="memberDocument"
+            name="document"
+            autocomplete="off"
+            placeholder="Ej. 1001001"
+            required
+            class="w-full rounded-lg bg-slate-950 border border-slate-700 px-3 py-2 text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:border-emerald-400"
+          >
+        </div>
+
+        <div>
+          <label for="memberBirthDate" class="block text-sm font-medium text-slate-300 mb-1">Fecha de nacimiento</label>
+          <input
+            type="date"
+            id="memberBirthDate"
+            name="birthDate"
+            autocomplete="bday"
+            required
+            class="w-full rounded-lg bg-slate-950 border border-slate-700 px-3 py-2 text-sm text-slate-100 focus:outline-none focus:border-emerald-400"
+          >
+        </div>
+
+        <div>
+          <label for="memberPlan" class="block text-sm font-medium text-slate-300 mb-1">Plan</label>
+          <select
+            id="memberPlan"
+            name="plan"
+            required
+            class="w-full rounded-lg bg-slate-950 border border-slate-700 px-3 py-2 text-sm text-slate-100 focus:outline-none focus:border-emerald-400"
+          >
+            <option value="">Selecciona un plan</option>
+            <option value="Mensual">Mensual</option>
+            <option value="Trimestral">Trimestral</option>
+            <option value="Anual">Anual</option>
+          </select>
+        </div>
+
+        <button
+          type="submit"
+          class="w-full rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-semibold py-2.5 text-sm transition cursor-pointer"
+        >
+          Registrar socio
+        </button>
+      </form>
+    </section>
+
+    <!-- Contenedor para la lista de socios -->
+    <section aria-labelledby="membersListTitle" class="lg:col-span-2 bg-slate-900 border border-slate-800 rounded-2xl p-6">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+        <div>
+          <h2 id="membersListTitle" class="text-lg font-semibold">Lista de socios</h2>
+          <p class="text-xs text-slate-400">Consulta y administra los socios registrados.</p>
+        </div>
+        <span id="membersCount" class="text-xs font-medium px-2.5 py-1 rounded-full bg-slate-800 text-slate-300">
+          0 socios
+        </span>
+      </div>
+
+      <div id="membersListContainer" class="overflow-x-auto">
+        <table class="w-full text-left border-collapse text-sm">
+          <thead>
+            <tr class="border-b border-slate-800 text-slate-400">
+              <th scope="col" class="py-2.5 px-3 font-medium">Nombre</th>
+              <th scope="col" class="py-2.5 px-3 font-medium">Documento</th>
+              <th scope="col" class="py-2.5 px-3 font-medium">Nacimiento</th>
+              <th scope="col" class="py-2.5 px-3 font-medium">Plan</th>
+              <th scope="col" class="py-2.5 px-3 font-medium text-right">Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="membersTableBody" class="divide-y divide-slate-800/70">
+            <tr>
+              <td colspan="5" class="py-6 px-3 text-center text-slate-500">
+                Aquí se cargará la lista de socios.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script type="module" src="../js/panel.js"></script>
+</body>
+</html>

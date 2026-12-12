@@ -1,0 +1,32 @@
+{
+    "admins": [
+        {
+            "id": "1",
+            "user": "admin",
+            "password": "Gym2026*"
+        }
+    ],
+    "members": [
+        {
+            "id": "1",
+            "name": "Ana Ruiz",
+            "document": "1001001",
+            "birthDate": "1995-03-10",
+            "plan": "Mensual"
+        },
+        {
+            "id": "2",
+            "name": "Carlos Pérez",
+            "document": "1002002",
+            "birthDate": "1988-11-22",
+            "plan": "Anual"
+        },
+        {
+            "id": "3",
+            "name": "Luisa Mora",
+            "document": "1003003",
+            "birthDate": "2001-07-05",
+            "plan": "Trimestral"
+        }
+    ]
+}
